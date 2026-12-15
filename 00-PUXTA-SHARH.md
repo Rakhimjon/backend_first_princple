@@ -1,8 +1,8 @@
 # Puxta Sharh: Sekin, Sodda
 
 > Dam olib o'qish uchun. Har mavzu: o'xshatish + 1 qoida + 1 xato + 1 tekshirish.
-> Hamma test yashil (68 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8, 05:8, 06:6, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7.
-> Bob raqamlari saytga teng. 07 (API Design) hali yozilmagan.
+> Hamma test yashil (84 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7.
+> Bob raqamlari saytga teng.
 
 ## 01 HTTP/CORS — maktub formati
 - O'xshatish: konvert (`METHOD PATH` + header + `\r\n\r\n` + body).
@@ -42,6 +42,13 @@
 - Xarita: 422 format, 403 taqiq, 404 yo'q, 409 dublikat.
 - Middleware = kamera: `X-Request-ID`.
 - Tekshir: server yoqmasdan service chaqira olasanmi?
+
+## 07 REST — kutubxona katalogi
+- O'xshatish: URL = javon manzili (ot), metod = nima qilasan (fe'l), status = kutubxonachi javobi.
+- Qoida: POST takrorlansa 2 ta yozuv. `Idempotency-Key` shart. PUT yozilmagan maydonni o'chiradi, PATCH yo'q.
+- Xato: ro'yxat bo'sh bo'lsa 404 qaytarish (to'g'risi `200 []`). `limit` chegarasiz qoldirish.
+- Qoida: hamma xato bitta shaklda: `{"error": {code, message, details, requestId}}`.
+- Tekshir: eski ETag bilan PATCH yubor — `412` chiqadimi?
 
 ## 08 DB — daftar + mundarija + kassa
 - Index=mundarija: SCAN->SEARCH (ko'rindi). UNIQUE avtomatik indeksli.
@@ -93,4 +100,4 @@
 6. Stampede ni qanday to'xtatasan?
 
 ## Keyingi qadam
-07-API Design (REST), keyin 14-Konfiguratsiya (sir env'da, kodda emas).
+14-Konfiguratsiya (sir env'da, kodda emas).

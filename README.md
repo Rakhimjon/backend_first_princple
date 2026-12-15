@@ -19,7 +19,7 @@ Har bob alohida papka. Papka raqami saytdagi bob raqamiga teng.
 | 04 | Authentication & Authorization | [04-authentication](04-authentication/) | tayyor |
 | 05 | Validations & Transformations | [05-validation](05-validation/) | tayyor |
 | 06 | Controllers, Services & Middlewares | [06-architecture](06-architecture/) | tayyor |
-| 07 | API Design (REST) | — | yozilmagan |
+| 07 | API Design (REST) | [07-api-design-rest](07-api-design-rest/) | tayyor |
 | 08 | Databases | [08-database](08-database/) | tayyor |
 | 09 | Caching | [09-caching](09-caching/) | tayyor |
 | 10 | Task Queues | [10-queue](10-queue/) | tayyor |
