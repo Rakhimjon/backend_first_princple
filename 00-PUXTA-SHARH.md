@@ -1,7 +1,7 @@
 # Puxta Sharh: Sekin, Sodda
 
 > Dam olib o'qish uchun. Har mavzu: o'xshatish + 1 qoida + 1 xato + 1 tekshirish.
-> Hamma test yashil (103 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8+7, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12.
+> Hamma test yashil (113 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8+7, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12, 15:10.
 > Bob raqamlari saytga teng.
 
 ## 01 HTTP/CORS — maktub formati
@@ -106,5 +106,12 @@
 - Ustunlik: default < muhit default < `.env` < env var.
 - Tekshir: `.env`siz server ishga tushadimi? (javob: yo'q, va bu yaxshi.)
 
+## 15 Observability — samolyot qora qutisi
+- O'xshatish: log = qora quti yozuvi, metrika = asboblar paneli, trace = uchish marshruti.
+- Qoida: har log JSON, har qatorda `request_id`. Sir formatter'da yashiriladi.
+- Xato: o'rtachaga qarash (p99 ga qara). Label'ga xom path yoki `user_id` qo'yish.
+- Topilma: `Exception` handler middleware'dan tashqarida ishlaydi, `request_id` yo'qoladi.
+- Tekshir: 500 javobidagi `requestId` bilan logdan qatorni topa olasanmi?
+
 ## Keyingi qadam
-15-Logging va Observability.
+16-Graceful Shutdown.
