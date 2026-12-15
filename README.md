@@ -26,7 +26,8 @@ Har bob alohida papka. Papka raqami saytdagi bob raqamiga teng.
 | 11 | Full-Text Search | [11-search](11-search/) | tayyor |
 | 12 | Error Handling | [12-error-handling](12-error-handling/) | tayyor |
 | 13 | gRPC | [13-grpc](13-grpc/) | simulyatsiya (haqiqiy `grpcio` yo'q) |
-| 14–27 | Config, Logging, Shutdown, Security, Scaling, Concurrency, Docker/K8s, Testing, Kafka, WebSocket, OpenAPI, AI Agents, URL Shortener | — | yozilmagan |
+| 14 | Configuration Management | [14-configuration](14-configuration/) | tayyor |
+| 15–27 | Logging, Shutdown, Security, Scaling, Concurrency, Docker/K8s, Testing, Kafka, WebSocket, OpenAPI, AI Agents, URL Shortener | — | yozilmagan |
 
 Yo'l xaritasi: [PLAN.md](PLAN.md). Qisqa takrorlash: [00-PUXTA-SHARH.md](00-PUXTA-SHARH.md).
 

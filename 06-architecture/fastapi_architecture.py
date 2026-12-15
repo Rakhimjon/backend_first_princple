@@ -53,6 +53,9 @@ class UserService:
             return None, "exists"
         return self.repo.save(username, email), None
 
+    def get(self, username: str) -> Optional[dict]:
+        return self.repo.find(username)
+
 
 repo = UserRepo()
 service = UserService(repo)
@@ -81,7 +84,7 @@ def create_user(u: UserIn):
 
 @app.get("/users/{username}", response_model=UserOut)
 def get_user(username: str):
-    u = repo.find(username)
+    u = service.get(username)  # controller repo ga to'g'ridan-to'g'ri bormaydi
     if not u:
         from fastapi import HTTPException
         raise HTTPException(404, "topilmadi")

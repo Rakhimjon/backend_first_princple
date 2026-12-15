@@ -1,7 +1,7 @@
 # Puxta Sharh: Sekin, Sodda
 
 > Dam olib o'qish uchun. Har mavzu: o'xshatish + 1 qoida + 1 xato + 1 tekshirish.
-> Hamma test yashil (84 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7.
+> Hamma test yashil (96 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12.
 > Bob raqamlari saytga teng.
 
 ## 01 HTTP/CORS — maktub formati
@@ -99,5 +99,12 @@
 5. Pool to'lib, so'rovlar kutib qolsa, birinchi nimani tekshirasan?
 6. Stampede ni qanday to'xtatasan?
 
+## 14 Konfiguratsiya — retsept va masalliq
+- O'xshatish: retsept (kod) bir xil, masalliq (config) oshxonaga qarab har xil.
+- Qoida: sir kodda emas, env'da. Xato config = server ishga tushmaydi (fail fast).
+- Xato: noto'g'ri sonda jim default qo'yish. `.env` ni git'ga yuklash.
+- Ustunlik: default < muhit default < `.env` < env var.
+- Tekshir: `.env`siz server ishga tushadimi? (javob: yo'q, va bu yaxshi.)
+
 ## Keyingi qadam
-14-Konfiguratsiya (sir env'da, kodda emas).
+15-Logging va Observability.
