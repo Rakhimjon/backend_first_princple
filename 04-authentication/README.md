@@ -46,7 +46,9 @@ admin -> read, delete
 2. `fastapi_auth.py` — register/login/me/delete. Tashqi jwt kutubxona yo'q.
 3. `test_breaks.py` — 8 test, hammasi PASS (soxta imzo, o'lgan, 403, admin).
 4. `jwt_from_scratch.py` — JWT ni faqat `hmac` + `base64` bilan yasash.
-5. `fastapi_auth_production.py` — bcrypt + PyJWT + RBAC (tashqi kutubxonalar bilan).
+5. `fastapi_auth_production.py` — bcrypt + PyJWT + RBAC. Kalit `JWT_SECRET_KEY` env var'dan (14-bob), berilmasa server ishga tushmaydi. Ishga tushirish: `cp .env.example .env`, kalitni almashtiring, `uvicorn fastapi_auth_production:app`.
+   - Ro'yxatdan o'tishda `role` maydoni yo'q: hamma `member`. Admin faqat qo'lda beriladi.
+   - `test_production.py` — 7 test: kalitsiz/qisqa kalit bilan start yo'q, kalit almashsa eski token 401, kalit javobda yo'q, o'ziga admin berish 422.
 6. `jwt_and_bcrypt.md` — bcrypt, session vs JWT, access/refresh token batafsil.
 
 ## 7. Qayta tushuntir (eslab qol)

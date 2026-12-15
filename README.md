@@ -50,7 +50,7 @@ cd 03-serialization && python -m pytest -q test_breaks.py
 Hammasini bir yo'la:
 
 ```bash
-for d in */; do [ -f "$d/test_breaks.py" ] && (cd "$d" && python -m pytest -q test_breaks.py); done
+for t in */test_breaks.py */test_production.py; do (cd "$(dirname "$t")" && python -m pytest -q "$(basename "$t")"); done
 ```
 
 ## Serverni ishga tushirish

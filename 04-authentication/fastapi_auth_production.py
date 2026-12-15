@@ -5,21 +5,47 @@ Features:
 - JWT Access Token (15 min) + Refresh Token
 - Dependency Injection (Depends) for protected routes
 - Role-Based Access Control (RBAC)
+- JWT kaliti env var'dan (JWT_SECRET_KEY). Berilmasa server ishga tushmaydi (14-bob).
 """
 
+from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from typing import Optional
 import bcrypt
 from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 import jwt
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-SECRET_KEY = "company-production-super-secret-key-change-in-env"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 15
 
-app = FastAPI(title="Production Auth & RBAC Service")
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    # Default yo'q: berilmasa ValidationError. 32 belgidan qisqa kalit brute-force bilan topiladi.
+    jwt_secret_key: SecretStr = Field(min_length=32)
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+def secret_key() -> str:
+    return get_settings().jwt_secret_key.get_secret_value()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    get_settings()  # fail fast: kalitsiz server port ochmaydi
+    yield
+
+
+app = FastAPI(title="Production Auth & RBAC Service", lifespan=lifespan)
 security = HTTPBearer()
 
 # In-memory database
@@ -50,12 +76,12 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + (expires_delta or timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES))
     to_encode.update({"exp": expire})
-    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+    return jwt.encode(to_encode, secret_key(), algorithm=ALGORITHM)
 
 
 def decode_token(token: str) -> dict:
     try:
-        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return jwt.decode(token, secret_key(), algorithms=[ALGORITHM])
     except jwt.ExpiredSignatureError:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -73,10 +99,12 @@ def decode_token(token: str) -> dict:
 # ============================================================================
 
 class RegisterRequest(BaseModel):
+    # role maydoni YO'Q: mijoz o'ziga admin rolini bera olmaydi (mass assignment).
+    model_config = ConfigDict(extra="forbid")
+
     username: str = Field(min_length=3, max_length=30)
     email: str = Field(pattern=r"^[\w\.-]+@[\w\.-]+\.\w+$")
     password: str = Field(min_length=6, description="At least 6 characters")
-    role: str = Field(default="member", description="'member' or 'admin'")
 
 
 class LoginRequest(BaseModel):
@@ -147,7 +175,7 @@ def register(payload: RegisterRequest):
         "username": payload.username,
         "email": payload.email,
         "hashed_password": hash_password(payload.password),
-        "role": payload.role,
+        "role": "member",  # admin faqat qo'lda (DB yoki alohida admin endpoint) beriladi
     }
     USERS_DB[new_id] = user_record
 

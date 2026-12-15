@@ -1,7 +1,7 @@
 # Puxta Sharh: Sekin, Sodda
 
 > Dam olib o'qish uchun. Har mavzu: o'xshatish + 1 qoida + 1 xato + 1 tekshirish.
-> Hamma test yashil (96 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12.
+> Hamma test yashil (103 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8+7, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12.
 > Bob raqamlari saytga teng.
 
 ## 01 HTTP/CORS — maktub formati
