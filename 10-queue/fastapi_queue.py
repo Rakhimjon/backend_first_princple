@@ -14,7 +14,7 @@ from typing import Dict, Optional
 from fastapi import FastAPI, Header
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
-app = FastAPI(title="09-queue-production")
+app = FastAPI(title="10-queue-production")
 
 Q: "queue.Queue" = queue.Queue()
 JOBS: Dict[str, dict] = {}

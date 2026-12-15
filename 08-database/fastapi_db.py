@@ -1,5 +1,5 @@
 """
-07 production: FastAPI + repo + to'g'ri statuslar.
+08 production: FastAPI + repo + to'g'ri statuslar.
 Qoida: SQL repo da, qoida service da, HTTP controller da (06-dars).
 """
 
@@ -8,7 +8,7 @@ import sqlite3
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 
-app = FastAPI(title="07-db-production")
+app = FastAPI(title="08-db-production")
 
 con = sqlite3.connect(":memory:", check_same_thread=False)
 con.row_factory = sqlite3.Row

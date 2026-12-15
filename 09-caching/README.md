@@ -1,4 +1,4 @@
-# 08-Mavzu: Kesh — Cho'ntakdagi Nusxa (juda sodda)
+# 09-Mavzu: Kesh — Cho'ntakdagi Nusxa (juda sodda)
 
 ## 1. Bir jumlada
 DB sekin (50ms), cho'ntak tez. Avval cho'ntakni qara (HIT), yo'qsa DB dan olib cho'ntakka sol (MISS). Nusxa eskiradi — TTL shart.

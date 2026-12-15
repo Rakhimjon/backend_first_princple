@@ -1,4 +1,4 @@
-# 04-Mavzu: Autentifikatsiya va Avtorizatsiya (AuthN & AuthZ)
+# 04-Mavzu (qo'shimcha): JWT, Bcrypt, Access/Refresh
 
 > **Falsafa**: Backend xavfsizligida ikkita oltin qoida bor:
 > 1. Hech qachon mijozga (frontend/mobil ilovaga) ko'r-ko'rona ishonma.
@@ -21,7 +21,7 @@
 
 ```mermaid
 flowchart LR
-    A["Foydalanuvchi Paroli: 'SecretPass'"] --> B["Tasodifiy Tuz (Salt): '$2b$12$e8Y...'"]
+    A["Foydalanuvchi Paroli: 'SecretPass'"] --> B["Tasodifiy Tuz (Salt): 16 bayt"]
     B --> C["Bcrypt Algoritmi (Cost Factor = 12)"]
     C --> D["Bazadagi Xesh: '$2b$12$e8Y...f93kd84...'"]
 ```
@@ -31,7 +31,7 @@ flowchart LR
 2. **Rainbow Tables**: Xakerlar tayyor xeshlar ro'yxatiga ega.
 3. **Bcrypt Afzalligi**:
    - Har bir parolga avtomatik tasodifiy **Tuz (Salt)** qo'shadi.
-   - Ataylab sekin ishlaydi (Cost Factor orqali protsessor yuklamasini boshqarish mumkin). Xakerga bitta parolni topish uchun yuzlab yillar kerak bo'ladi.
+   - Ataylab sekin ishlaydi (Cost Factor orqali protsessor yuklamasini boshqarish mumkin). Kuchli parolni topish juda qimmatga tushadi. Lekin `123456` kabi zaif parolni bcrypt ham qutqarmaydi: u lug'atdan tez topiladi.
 
 ---
 
@@ -42,7 +42,7 @@ flowchart LR
 | **Holat (State)** | **Stateful** (Server/Redis xotirasida saqlanadi) | **Stateless** (Faqat mijozda saqlanadi) |
 | **Tekshirish** | Har bir so'rovda ma'lumotlar bazasiga/Redisga murojaat | Server bazaga bormasdan, faqat imzoni (Signature) tekshiradi |
 | **Bekor qilish (Revoke)** | Oson (Bazadagi sessiyani o'chirib yuborish kifoya) | Qiyin (Token muddati tugamaguncha amal qiladi) |
-| **Qayerda qulay?** | Veb-saytlar va Monolit tizimlarda | Mobil ilovalar (Flutter) va Mikroxizmatlarda |
+| **Qayerda qulay?** | Veb-saytlar, monolit (mobil ilovada ham ishlaydi) | Mikroxizmatlar, bir nechta servis bitta tokenni tekshirsa |
 
 ---
 

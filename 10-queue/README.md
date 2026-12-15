@@ -1,4 +1,4 @@
-# 09-Mavzu: Navbat — Og'ir Ishni Fondaga (juda sodda)
+# 10-Mavzu: Navbat — Og'ir Ishni Fondaga (juda sodda)
 
 ## 1. Bir jumlada
 Sekin ishni (email, rasm, hisobot) so'rov ichida qilma. Lenta (queue) ga qo'y, `202` qaytar, oshpaz (worker) fonda pishiradi.

@@ -13,7 +13,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 from raw_grpc import USERS, check_contract
 
-app = FastAPI(title="12-grpc-production")
+app = FastAPI(title="13-grpc-production")
 
 
 class GetUserIn(BaseModel):

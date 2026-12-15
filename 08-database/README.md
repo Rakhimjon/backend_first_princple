@@ -1,4 +1,4 @@
-# 07-Mavzu: Ma'lumotlar Bazalari va Connection Pooling (ACID, Indekslar, Ulanishlar Hovuzi)
+# 08-Mavzu: Ma'lumotlar Bazalari va Connection Pooling (ACID, Indekslar, Ulanishlar Hovuzi)
 
 > **Falsafa**: "Operativ xotira (RAM) — tez, ammo bevafo. Disk (SSD) — sekinroq, ammo sodiq". 
 > Backend dasturchining asosiy vazifalaridan biri — xotiradagi o'tkinchi ma'lumotlarni xavfsiz, yaxlit va chaqmoqdek tezlikda doimiy omborga (ma'lumotlar bazasiga) saqlashdir.
@@ -66,7 +66,8 @@ FastAPI serveri ishga tushgandayoq, oldindan tayyorlab **20 ta doimiy ochiq ulan
 Agar dasturchi koddagi xatolik sababli ulanishni hovuzga qaytarishni unutsa:
 - 1-so'rov keldi: 1 ta ulanish band bo'ldi.
 - 20-so'rov keldi: Barcha 20 ta ulanish tugadi!
-- 21-so'rov kelganda hovuzda joy yo'q. Foydalanuvchi ekranda aylanib turgan yuklanishni (loading) ko'radi va 30 soniyadan so'ng **`504 Gateway Timeout`** xatosi chiqadi!
+- 21-so'rov kelganda hovuzda joy yo'q. So'rov pool timeout tugaguncha kutadi, keyin ilova xato beradi (odatda `503` yoki `500`).
+- Agar ilova oldida Nginx kabi proxy turgan bo'lsa va u ilovadan oldin kutishdan charchasa, mijoz **`504 Gateway Timeout`** ko'radi. `504` ni ilova emas, proxy beradi.
 
 ---
 
@@ -80,4 +81,8 @@ Tasavvur qiling, 1,000 betlik qalin lug'at kitobi bor. Undan "Zebuniso" degan so
 
 ## 5. Ushbu Papkadagi Fayllar:
 1. `connection_pool_demo.py`: Connection Pool qanday ishlashini, ulanishlar tugab qolganda nima bo'lishini va SQLite'da ACID tranzaksiya (Rollback)ni ko'rsatuvchi jonli skript.
-2. `fastapi_database_production.py`: SQLAlchemy / asyncpg bilan haqiqiy ishlab chiqarish darajasidagi asinxron baza va connection pool ulangan FastAPI serveri.
+2. `raw_db.py`: SQLite bilan indeks (`EXPLAIN`), N+1 vs JOIN, tranzaksiya va oddiy pool.
+3. `fastapi_db.py`: Controller -> Service -> Repository qatlamli FastAPI + SQLite.
+4. `test_breaks.py`: 5 ta buzish testi.
+
+> Cheklov: bu bobda PostgreSQL emas, SQLite ishlatilgan. Pool ham o'zimiz yozgan `queue.Queue`. Haqiqiy loyihada SQLAlchemy yoki asyncpg pool ishlatiladi.

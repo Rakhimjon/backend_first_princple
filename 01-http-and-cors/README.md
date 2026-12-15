@@ -27,13 +27,13 @@ Server qaytaradi:
 ```
 HTTP/1.1 200 OK\r\n
 Content-Type: application/json\r\n
-Content-Length: 17\r\n
+Content-Length: 16\r\n
 Access-Control-Allow-Origin: *\r\n
 \r\n
 {"status": "ok"}
 ```
 - `200` = bo'ldi. `404` = yo'q. `422` = xato yozding. `500` = men yiqildim.
-- `Content-Length: 17` = yuk 17 harf, shuncha o'qi.
+- `Content-Length: 16` = yuk 16 bayt, shuncha o'qi.
 - `Allow-Origin: *` = "hamma olsin". Cookie bo'lsa `*` ishlamaydi — aniq nom kerak.
 
 ### CORS hikoya (ikki uy)
@@ -80,7 +80,7 @@ Server soket orqali xuddi shunday baytlarni qaytaradi:
 ```http
 HTTP-VERSIYA STATUS-KOD SABAB\r\n
 Content-Type: application/json\r\n
-Content-Length: 17\r\n
+Content-Length: 16\r\n
 \r\n
 {"status": "ok"}
 ```

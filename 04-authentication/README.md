@@ -1,4 +1,4 @@
-# 04-Mavzu: Auth — Kimسان va Nima Mumkin (juda sodda)
+# 04-Mavzu: Auth — Kimsan va Nima Mumkin (juda sodda)
 
 ## 1. Bir jumlada
 - **Authentication (kirish):** sen kimsan? (login)
@@ -45,6 +45,9 @@ admin -> read, delete
 1. `raw_auth.py` — hash + JWT qo'lda + session dict + RBAC. Ishga tushir, ko'z bilan ko'r.
 2. `fastapi_auth.py` — register/login/me/delete. Tashqi jwt kutubxona yo'q.
 3. `test_breaks.py` — 8 test, hammasi PASS (soxta imzo, o'lgan, 403, admin).
+4. `jwt_from_scratch.py` — JWT ni faqat `hmac` + `base64` bilan yasash.
+5. `fastapi_auth_production.py` — bcrypt + PyJWT + RBAC (tashqi kutubxonalar bilan).
+6. `jwt_and_bcrypt.md` — bcrypt, session vs JWT, access/refresh token batafsil.
 
 ## 7. Qayta tushuntir (eslab qol)
 - Kirish = muhr tekshir (401 bo'lmasa).

@@ -1,4 +1,6 @@
-# 12-Mavzu: gRPC — Telefon Qo'ng'irog'i (sekin, sodda)
+# 13-Mavzu: gRPC — Telefon Qo'ng'irog'i (sekin, sodda)
+
+> **Cheklov:** bu bob haqiqiy gRPC emas. `grpcio`, `.proto` fayl va HTTP/2 yo'q. Mexanizm (shartnoma, ramka, 4 shakl, deadline) oddiy Python va FastAPI bilan simulyatsiya qilingan.
 
 ## 1. Bir jumlada
 REST = manzilga xat (`GET /users/42`). gRPC = funksiyaga qo'ng'iroq (`GetUser(42)`). Ichki servislar uchun tezroq.
@@ -19,7 +21,7 @@ REST = manzilga xat (`GET /users/42`). gRPC = funksiyaga qo'ng'iroq (`GetUser(42
 2. Interceptor = middleware (log, auth, metrika).
 3. Tashqariga REST/JSON, ichkariga gRPC/binary.
 4. mTLS: servislar bir-birini tanishi shart (eslatma).
-5. `404` (yo'q) va `422` (shartnoma) ni aralashtirma.
+5. Haqiqiy gRPC HTTP status emas, o'z kodlarini ishlatadi: `NOT_FOUND` (yo'q), `INVALID_ARGUMENT` (shartnoma buzildi), `DEADLINE_EXCEEDED`. Bu simulyatsiyada ular `404`/`422` bilan ko'rsatilgan.
 
 ## 5. Fayllar
 1. `raw_grpc.py` — shartnoma + frame + 4 shakl + deadline.

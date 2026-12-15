@@ -9,7 +9,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from raw_errors import CircuitBreaker, TransientError
 
-app = FastAPI(title="11-error-production")
+app = FastAPI(title="12-error-production")
 
 # Soxta pastki tizimlar (realda DB/Redis)
 DOWNSTREAM_OK = {"db": True}

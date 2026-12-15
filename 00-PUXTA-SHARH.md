@@ -1,7 +1,8 @@
-# Puxta Sharh 01-12: Sekin, Sodda, Nuqsonsiz
+# Puxta Sharh: Sekin, Sodda
 
 > Dam olib o'qish uchun. Har mavzu: o'xshatish + 1 qoida + 1 xato + 1 tekshirish.
-> Hamma test yashil (61 ta): 03:6, 04:8, 05:8, 06:6, 07:5, 08:4, 09:6, 10:6, 11:5, 12:7.
+> Hamma test yashil (68 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8, 05:8, 06:6, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7.
+> Bob raqamlari saytga teng. 07 (API Design) hali yozilmagan.
 
 ## 01 HTTP/CORS — maktub formati
 - O'xshatish: konvert (`METHOD PATH` + header + `\r\n\r\n` + body).
@@ -42,40 +43,40 @@
 - Middleware = kamera: `X-Request-ID`.
 - Tekshir: server yoqmasdan service chaqira olasanmi?
 
-## 07 DB — daftar + mundarija + kassa
+## 08 DB — daftar + mundarija + kassa
 - Index=mundarija: SCAN->SEARCH (ko'rindi). UNIQUE avtomatik indeksli.
 - N+1=1.2ms vs JOIN=0.1ms (12x).
 - Transaction=hammasi yoki hech: 0 qator qoldi.
-- Pool 2/2 bandda 3-chi=504.
+- Pool 2/2 bandda 3-chi kutadi, timeout bo'lsa xato (`503`). `504` ni ilova emas, oldidagi proxy beradi.
 - Qoida: `SELECT *` yo'q, transaction qisqa, pool o'lchov bilan.
 - Tekshir: EXPLAIN da SEARCH chiqyaptimi?
 
-## 08 Kesh — cho'ntak nusxasi
+## 09 Kesh — cho'ntak nusxasi
 - HIT=cho'ntakdan, MISS=DB dan. TTL shart, bo'lmasa eski narx.
 - Raqam: 20 thread — qulfsiz 20 hit, qulfli 1 hit (20x).
 - Qoida: yozganda invalidate, issiqqa singleflight, `X-Cache` header.
 - Hujjat-xato: manfiy narx o'tadi (prod da `ge=0`).
 - Tekshir: 2-so'rovda HIT chiqyaptimi?
 
-## 09 Navbat — lenta + oshpaz
+## 10 Navbat — lenta + oshpaz
 - So'rov 202 (kutmaydi), ish fonda.
 - Dublikat 1 marta pishdi; 2 yiqilib 3-da turdi; kuygani DLQ, lenta to'xtamadi.
 - Qoida: 422 ni qayta urinma, backoff siz urinma.
 - Tekshir: bir xil `Idempotency-Key` — `task_id` bir xilmi?
 
-## 10 Qidiruv — ko'rsatgich
+## 11 Qidiruv — ko'rsatgich
 - SCAN=varaqlash, INDEX=`olma:{1:2,2:1,4:4}`.
 - 4 marta uchragan 1-chi. `bilan` stop-so'z.
 - Qoida: kichikda Postgres-FTS, kattada ES. Bo'sh natija `[]`, bo'sh so'rov `422`.
 - Tekshir: `OLMA` vs `olma` bir xilmi?
 
-## 11 Xato — saralash
+## 12 Xato — saralash
 - 422/401/404 kutmaydi (1 urinish), 503 kutadi (backoff+jitter), 3 yiqilsa OPEN.
 - 500 sir: `{"detail":"ichki xato"}`, tafsilot logga.
 - Health ikki: `live` (tirikmi) + `deep` (DB tegadimi).
 - Tekshir: 422 ni 3 marta ursang nima bo'ladi? (javob: foydasiz yuk.)
 
-## 12 gRPC — telefon
+## 13 gRPC — telefon
 - REST=pochta, gRPC=telefon (shartnoma+binary+HTTP/2).
 - 4 shakl ko'rindi: 1-1, 1-ko'p, ko'p-1, chat.
 - Ramka `[uzunlik][bayt]` ajratdi. Deadline o'lchandi.
@@ -83,5 +84,13 @@
 - Tekshir: `id:"42"` da 422 chiqadimi? Streamda 3 qator bormi?
 
 ---
-## Keyingi sekin qadam
-13-config (sirni env da, kodda emas). Hozir dam olamiz — savol bo'lsa 01-12 dan birini chuqur qayta ochamiz.
+## O'zingni sina
+1. `*` + credential nega ishlamaydi?
+2. `405` ko'paysa nima bo'lyapti?
+3. Pul nega int (tiyin)?
+4. JWT ni server qanday bekor qiladi, agar u hech narsa eslamasa?
+5. Pool to'lib, so'rovlar kutib qolsa, birinchi nimani tekshirasan?
+6. Stampede ni qanday to'xtatasan?
+
+## Keyingi qadam
+07-API Design (REST), keyin 14-Konfiguratsiya (sir env'da, kodda emas).

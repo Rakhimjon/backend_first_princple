@@ -8,7 +8,7 @@ from typing import Dict, Optional, Tuple
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-app = FastAPI(title="08-caching-production")
+app = FastAPI(title="09-caching-production")
 
 DB: Dict[int, dict] = {42: {"id": 42, "name": "Noutbuk", "price_cents": 199900}}
 CACHE: Dict[str, Tuple[dict, float]] = {}

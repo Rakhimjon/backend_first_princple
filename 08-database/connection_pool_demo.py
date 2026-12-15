@@ -90,7 +90,7 @@ class MockConnectionPool:
             conn = self.pool.get(timeout=timeout)
             return conn
         except Empty:
-            raise TimeoutError("🚨 504 GATEWAY TIMEOUT: Connection Pool to'ldi! Bo'sh ulanish topilmadi.")
+            raise TimeoutError("🚨 POOL TIMEOUT: Connection Pool to'ldi! Bo'sh ulanish topilmadi (ilova 503 qaytaradi).")
 
     def release(self, conn):
         self.pool.put(conn)
@@ -115,7 +115,7 @@ def simulate_client_request(pool: MockConnectionPool, client_id: int):
 
 def run_connection_pool_demo():
     print("=" * 65)
-    print("🏊‍♂️ 2. CONNECTION POOL (ULANISHLAR HOVUZI) VA 504 TIMEOUT")
+    print("🏊‍♂️ 2. CONNECTION POOL (ULANISHLAR HOVUZI) VA POOL TIMEOUT")
     print("=" * 65)
     print("Hovuz hajmi: 3 ta ulanish. Bir vaqtda 5 ta mijoz kelmoqda...\n")
 

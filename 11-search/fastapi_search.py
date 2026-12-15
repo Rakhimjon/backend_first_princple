@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from raw_search import TinySearch
 
-app = FastAPI(title="10-search-production")
+app = FastAPI(title="11-search-production")
 idx = TinySearch()
 idx.add("Olma pishdi, olma shirin. Backend darsi.")
 idx.add("Kubernetes va Docker konteyner darsi.")

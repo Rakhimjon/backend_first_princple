@@ -3,7 +3,7 @@
 O'xshatish:
 - DB = ombor daftari (diskda, o'chmaydi).
 - Index = kitob mundarijasi (siz 500 sahifa varaqlamaysan).
-- Pool = 5 ta kassa. Hamma band bo'lsa navbat -> kutish -> 504.
+- Pool = 5 ta kassa. Hamma band bo'lsa navbat -> kutish -> timeout xatosi.
 - Transaction = "hammasi yoki hechnarsa" (pul ko'chirishda yarim qolmaydi).
 """
 
@@ -77,7 +77,7 @@ def show_transaction(con):
 
 
 class SimplePool:
-    """Eng sodda pool: 2 ta ulanish, kutish limiti 1 soniya. Topsa beradi, topmasa 504 o'rniga xato."""
+    """Eng sodda pool: 2 ta ulanish, kutish limiti 1 soniya. Topsa beradi, topmasa timeout xatosi."""
 
     def __init__(self, size=2):
         self.q = queue.Queue()

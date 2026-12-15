@@ -1,4 +1,4 @@
-# 10-Mavzu: Qidiruv — Kitob Ko'rsatgichi (juda sodda)
+# 11-Mavzu: Qidiruv — Kitob Ko'rsatgichi (juda sodda)
 
 ## 1. Bir jumlada
 `LIKE '%olma%'` = kitobni boshdan varaqlash (SCAN, sekin). Teskari indeks = "olma: 1,2,4-bet" ro'yxati (SEARCH, tez).
