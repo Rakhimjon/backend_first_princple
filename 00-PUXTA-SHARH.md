@@ -1,7 +1,7 @@
 # Puxta Sharh: Sekin, Sodda
 
 > Dam olib o'qish uchun. Har mavzu: o'xshatish + 1 qoida + 1 xato + 1 tekshirish.
-> Hamma test yashil (113 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8+7, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12, 15:10.
+> Hamma test yashil (119 ta, 2026-12-15 tekshirildi): 01:7, 03:6, 04:8+7, 05:8, 06:6, 07:16, 08:5, 09:4, 10:6, 11:6, 12:5, 13:7, 14:12, 15:10, 16:6.
 > Bob raqamlari saytga teng.
 
 ## 01 HTTP/CORS — maktub formati
@@ -113,5 +113,12 @@
 - Topilma: `Exception` handler middleware'dan tashqarida ishlaydi, `request_id` yo'qoladi.
 - Tekshir: 500 javobidagi `requestId` bilan logdan qatorni topa olasanmi?
 
+## 16 Graceful Shutdown — restoran yopilishi
+- O'xshatish: eshikni yop (yangi mehmon yo'q), o'tirganlarni ovqatlantir, oshxonani tozala, chiroqni o'chir.
+- Qoida: SIGTERM ushlanadi, SIGKILL yo'q. Resurs teskari tartibda yopiladi. Har qadamga muddat.
+- Xato: uvicorn default cheksiz kutadi, K8s 30s da o'ldiradi. Docker shell form signalni yutadi.
+- Topilma: uvicorn exit kodi 143; SIGTERM dan keyin API ichidagi worker yangi ish olaveradi.
+- Tekshir: ish o'rtasida o'ldirilsa, broker'da qoladimi?
+
 ## Keyingi qadam
-16-Graceful Shutdown.
+17-Backend xavfsizligi.
