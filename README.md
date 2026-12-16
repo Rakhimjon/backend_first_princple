@@ -29,7 +29,8 @@ Har bob alohida papka. Papka raqami saytdagi bob raqamiga teng.
 | 14 | Configuration Management | [14-configuration](14-configuration/) | tayyor |
 | 15 | Logging & Observability | [15-observability](15-observability/) | tayyor (OTel SDK yo'q, `traceparent` qo'lda) |
 | 16 | Graceful Shutdown | [16-graceful-shutdown](16-graceful-shutdown/) | tayyor (testlar haqiqiy jarayon va signal bilan) |
-| 17–27 | Security, Scaling, Concurrency, Docker/K8s, Testing, Kafka, WebSocket, OpenAPI, AI Agents, URL Shortener | — | yozilmagan |
+| 17 | Backend Security | [17-backend-security](17-backend-security/) | tayyor (XSS, CSRF, OAuth, TLS faqat nazariyada) |
+| 18–27 | Scaling, Concurrency, Docker/K8s, Testing, Kafka, WebSocket, OpenAPI, AI Agents, URL Shortener | — | yozilmagan |
 
 Yo'l xaritasi: [PLAN.md](PLAN.md). Qisqa takrorlash: [00-PUXTA-SHARH.md](00-PUXTA-SHARH.md).
 
